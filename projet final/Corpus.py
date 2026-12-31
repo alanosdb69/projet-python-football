@@ -2,10 +2,9 @@ import pandas as pd
 import json
 import re
 from collections import Counter
-
 from Document import Document, HackerNewsDocument, ArxivDocument
 from Author import Author
-
+from nltk.corpus import stopwords
 
 #FONCTIONS DE NETTOYAGE
 
@@ -33,6 +32,17 @@ def nettoyer_texte(texte):
     texte = re.sub(r"\s+", " ", texte)
     return texte.strip()
 
+#SUPPRESSION DES STOPWORDS
+
+def supprimer_stopwords(texte):
+    stopwords_fr = set(stopwords.words("french"))
+    stopwords_en = set(stopwords.words("english"))
+    stopwords_total = stopwords_fr | stopwords_en
+
+    mots = texte.split()
+    mots_filtres = [mot for mot in mots if mot not in stopwords_total]
+
+    return " ".join(mots_filtres)
 
 #CLASSE CORPUS AVEC SINGLETON
 

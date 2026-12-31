@@ -3,6 +3,7 @@ import numpy as np
 from collections import Counter
 from scipy.sparse import lil_matrix, csr_matrix
 from Corpus import nettoyer_texte
+from tqdm.auto import tqdm
 
 class SearchEngine:
     def __init__(self, corpus):
@@ -37,7 +38,7 @@ class SearchEngine:
     def construire_matrice_TF(self):
         n_mots = len(self.vocab)
         matrice = lil_matrix((self.n_documents, n_mots), dtype=float)
-        for i, (identifiant, document) in enumerate(self.documents):
+        for i, (identifiant, document) in enumerate(tqdm(self.documents, desc="Construction matrice TF")):
             texte = nettoyer_texte(document.texte)
             compteur = Counter(texte.split())
             for mot, frequence in compteur.items():
